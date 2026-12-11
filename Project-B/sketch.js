@@ -18,23 +18,19 @@ class Photo {
   }
 
   display() {
-    // Shadow
     noStroke();
     fill(100, 75, 48, 35);
     rect(this.x + 3, this.y + 3, this.w, this.h, 3);
 
-    // Frame
     fill(255, 250, 235);
     stroke(155, 119, 78);
     strokeWeight(2);
     rect(this.x, this.y, this.w, this.h, 3);
 
-    // Picture
     if (Imgs[this.img]) {
       image(Imgs[this.img], this.x + 5, this.y + 5, this.w - 10, this.h - 10);
     }
 
-    // Washi tape
     if (this.tape) {
       noStroke();
       fill(240, 200, 120, 170);
@@ -54,7 +50,7 @@ class Photo {
   }
 }
 
-// A decoration PNG
+// Decoration
 class Deco {
   constructor(img, x, y, w, angle) {
     this.img = img;
@@ -79,7 +75,7 @@ class Deco {
   }
 }
 
-// A handwritten caption
+// Caption
 class Caption {
   constructor(t, x, y) {
     this.t = t;
@@ -96,7 +92,7 @@ class Caption {
   }
 }
 
-// One diary page
+// Diary page
 class DiaryPage {
   constructor(photos, decos, captions) {
     this.photos = photos;
@@ -108,13 +104,11 @@ class DiaryPage {
     let px = side === -1 ? -245 : 0;
     let bx = side === -1 ? -235 : 10;
 
-    // Paper
     fill(249, 241, 220);
     stroke(192, 164, 128);
     strokeWeight(1);
     rect(px, -145, 245, 290, 5);
 
-    // Inner border
     noFill();
     stroke(218, 199, 169);
     rect(bx, -135, 225, 270, 3);
@@ -125,7 +119,7 @@ class DiaryPage {
   }
 }
 
-// Two pages together
+// Two pages
 class Spread {
   constructor(left, right) {
     this.left = left;
@@ -133,7 +127,7 @@ class Spread {
   }
 }
 
-// MINI-GAME: POUR MILK
+// MILK MINI-GAME
 class MilkGame {
   constructor() {
     this.bottleX = 185;
@@ -152,19 +146,19 @@ class MilkGame {
   display() {
     push();
 
-    // Position the game inside the right page
     translate(10, -135);
     scale(0.85);
     rectMode(CENTER);
 
-    // Draw the Ul Boov pastry tower
     drawPastryTower(65, 220);
-
-    // Draw the bowl
     drawBowl(this.bowlX, this.bowlY, this.milkHeight);
 
-    // Check if bottle is near the bowl
-    let d = dist(this.bottleX, this.bottleY, this.bowlX + 55, this.bowlY - 75);
+    let d = dist(
+      this.bottleX,
+      this.bottleY,
+      this.bowlX + 55,
+      this.bowlY - 75
+    );
 
     let pouring = false;
     let tilt = 0;
@@ -173,28 +167,31 @@ class MilkGame {
       tilt = -0.8;
       pouring = true;
 
-      // Fill the bowl
       if (this.milkHeight < 30) {
         this.milkHeight += 0.15;
       }
     }
 
-    // Draw milk stream
     if (pouring && this.milkHeight < 30) {
       stroke(255);
       strokeWeight(6);
-      line(this.bottleX - 35, this.bottleY - 50, this.bowlX, this.bowlY - 10);
+      line(
+        this.bottleX - 35,
+        this.bottleY - 50,
+        this.bowlX,
+        this.bowlY - 10
+      );
     }
 
-    // Draw bottle
     drawBottle(this.bottleX, this.bottleY, tilt);
+
+    pop();
   }
 
   mousePressed() {
     let x = mouseX - width / 2 - 10;
     let y = mouseY - height / 2 + 135;
 
-    // Check if bottle was clicked
     if (dist(x, y, this.bottleX, this.bottleY) < 75) {
       this.dragging = true;
       return true;
@@ -212,8 +209,6 @@ class MilkGame {
 
   mouseReleased() {
     this.dragging = false;
-
-    // Return bottle to starting position
     this.bottleX = this.homeX;
     this.bottleY = this.homeY;
   }
@@ -223,15 +218,13 @@ class MilkGame {
   }
 }
 
-// Draw Ul Boov pastry tower
+// Pastry tower
 function drawPastryTower(x, y) {
-  // Orange platter base
   fill(235, 120, 90);
   stroke(120, 60, 40);
   strokeWeight(1.5);
   rect(x, y + 20, 150, 35, 5);
 
-  // Stack 6 layers of cookies
   fill(200, 145, 85);
 
   for (let i = 0; i < 6; i++) {
@@ -242,53 +235,45 @@ function drawPastryTower(x, y) {
     rect(x + 45, rowY, 65, 18, 8);
   }
 
-  // White dairy curds (Aaruul) on top
   fill(248, 240, 225);
   rect(x - 30, y - 120, 55, 16, 4);
   rect(x + 30, y - 120, 55, 16, 4);
   ellipse(x, y - 135, 60, 20);
 }
 
-// Draw bowl
+// Bowl
 function drawBowl(x, y, milkHeight) {
-  // Coral bowl bottom
   fill(235, 120, 90);
   stroke(120, 60, 40);
   strokeWeight(1.5);
   arc(x, y - 15, 110, 80, 0, PI);
 
-  // Top opening
   fill(210, 95, 70);
   ellipse(x, y - 15, 110, 30);
 
-  // Milk inside the bowl
   fill(255);
   noStroke();
   ellipse(x, y - 15, 60 + milkHeight * 1.4, milkHeight);
 }
 
-// Draw bottle
+// Bottle
 function drawBottle(x, y, angle) {
   push();
   translate(x, y);
   rotate(angle);
 
-  // Handle
   noFill();
   stroke(140, 90, 50);
   strokeWeight(5);
   arc(28, 0, 35, 50, -HALF_PI, HALF_PI);
 
-  // Bottle body
   fill(145, 92, 50);
   stroke(95, 58, 32);
   strokeWeight(1.5);
   rect(0, 0, 60, 140, 10);
 
-  // Spout
   rect(-20, -78, 18, 20, 3);
 
-  // Gold decorative bands
   fill(205, 165, 100);
   rect(0, -45, 62, 8);
   rect(0, 0, 62, 8);
@@ -297,50 +282,45 @@ function drawBottle(x, y, angle) {
   pop();
 }
 
-
+// DIARY SPREADS
 let spreads = [
-  // SPREAD 1
   new Spread(
     new DiaryPage(
       [new Photo(0, -200, -90, 160, 150, true)],
       [new Deco(7, -45, -95, 50, 0.3)],
       [
         new Caption("Scenery of countryside in Mongolia,", -120, 88),
-        new Caption("22.07.2024", -120, 108),
+        new Caption("22.07.2024", -120, 108)
       ]
     ),
 
     new DiaryPage(
       [
         new Photo(1, 40, -90, 160, 100, true),
-        new Photo(10, 40, 35, 160, 95, false),
+        new Photo(10, 40, 35, 160, 95, false)
       ],
       [],
       [new Caption("Mongolian Traditional Ger,", 120, 24)]
     )
   ),
 
-  // SPREAD 2: Mongolian Lunar New Year
   new Spread(
     new DiaryPage(
       [new Photo(11, -200, -95, 160, 130, true)],
-
       [new Deco(6, -200, 45, 55, -0.3)],
-
       [new Caption("Mongolian Lunar New Year", -120, 80)]
     ),
 
-    // Right page: Milk-pouring mini-game
     new DiaryPage([], [], [])
   ),
 
-  // SPREAD 3
   new Spread(
     new DiaryPage(
       [new Photo(2, -190, -75, 140, 150, true)],
-
-      [new Deco(9, -55, -80, 65, 0.2), new Deco(6, -190, 45, 55, -0.3)],
-
+      [
+        new Deco(9, -55, -80, 65, 0.2),
+        new Deco(6, -190, 45, 55, -0.3)
+      ],
       [new Caption("Graduation Day 2026.05.28", -130, 105)]
     ),
 
@@ -349,17 +329,17 @@ let spreads = [
       [],
       [new Caption("At the park with my close friends", 120, 100)]
     )
-  ),
+  )
 ];
 
 // SETUP
 async function setup() {
-  createCanvas(700, 500);
+  createCanvas(windowWidth, windowHeight);
+
   rectMode(CORNER);
   textAlign(CENTER);
   textFont("Caveat");
 
-  // Create the mini-game
   milkGame = new MilkGame();
 
   let promises = [];
@@ -375,12 +355,20 @@ async function setup() {
   flipSound = await soundPromise;
 }
 
+// RESIZE CANVAS
+function windowResized() {
+  resizeCanvas(windowWidth, windowHeight);
+}
+
 // DRAW
 function draw() {
   background(235, 225, 207);
 
   push();
+
+  // Center and scale diary responsively
   translate(width / 2, height / 2);
+  scale(min(width / 700, height / 500));
 
   if (!diaryOpen) {
     drawCover();
@@ -401,37 +389,30 @@ function draw() {
   }
 }
 
-// DIARY COVER
+// COVER
 function drawCover() {
   noStroke();
 
-  // Diary shadow
   fill(80, 55, 35, 45);
   rect(-125, -128, 270, 305, 12);
 
-  // Main brown leather cover
   fill(101, 62, 39);
   rect(-135, -145, 270, 300, 12);
 
-  // Spine
   fill(67, 39, 26);
   rect(-135, -145, 30, 300, 5);
 
-  // Inner cover
   fill(135, 91, 58);
   rect(-110, -135, 245, 280, 7);
 
-  // Inner page-like surface
   fill(105, 65, 42);
   rect(-103, -128, 231, 266, 5);
 
-  // Decorative border
   noFill();
   stroke(207, 165, 105);
   strokeWeight(1.5);
   rect(-120, -130, 240, 270, 7);
 
-  // Small decorative corners
   stroke(218, 177, 112);
   strokeWeight(2);
 
@@ -447,30 +428,25 @@ function drawCover() {
   line(110, 130, 95, 130);
   line(110, 130, 110, 115);
 
-  // Title
   noStroke();
   fill(245, 221, 182);
   textFont("Caveat");
   textSize(43);
   text("Anu's Archive", 0, -20);
 
-  // Decorative line
   stroke(218, 177, 112);
   strokeWeight(1);
   line(-65, 5, 65, 5);
 
-  // Heart
   noStroke();
   fill(235, 190, 145);
   textSize(42);
   text("♡", 0, 60);
 
-  // Small stars
   textSize(17);
   text("✧", -75, 65);
   text("✧", 75, 65);
 
-  // Bottom caption
   textSize(19);
   fill(226, 194, 153);
   text("a collection of memories", 0, 105);
@@ -480,24 +456,20 @@ function drawCover() {
 function drawOpenDiary() {
   let next = (page + 1) % spreads.length;
 
-  // Current left page
   spreads[page].left.display(-1);
 
-  // Right page
   if (flipping) {
     spreads[next].right.display(1);
   } else {
     spreads[page].right.display(1);
   }
 
-  // Display mini-game on Spread 2
   if (page === 1 && !flipping) {
     milkGame.display();
   }
 
   drawSpine();
 
-  // Page turning animation
   if (flipping) {
     let w = abs(cos(radians(flipProgress)));
 
@@ -516,7 +488,7 @@ function drawOpenDiary() {
   }
 }
 
-// DIARY SPINE
+// SPINE
 function drawSpine() {
   stroke(153, 119, 82);
   strokeWeight(2);
@@ -533,16 +505,19 @@ function drawSpine() {
 // MOUSE PRESSED
 function mousePressed() {
   if (!diaryOpen) {
-    if (mouseX > 210 && mouseX < 490 && mouseY > 100 && mouseY < 410) {
+    if (
+      mouseX > width / 2 - 140 &&
+      mouseX < width / 2 + 140 &&
+      mouseY > height / 2 - 155 &&
+      mouseY < height / 2 + 155
+    ) {
       diaryOpen = true;
     }
   } else if (!flipping) {
-    // Check if bottle was clicked
     if (page === 1 && milkGame.mousePressed()) {
       return;
     }
 
-    // Turn page
     flipping = true;
     flipProgress = 0;
 
@@ -552,14 +527,14 @@ function mousePressed() {
   }
 }
 
-// DRAG BOTTLE
+// DRAG
 function mouseDragged() {
   if (diaryOpen && page === 1 && !flipping) {
     milkGame.mouseDragged();
   }
 }
 
-// RELEASE BOTTLE
+// RELEASE
 function mouseReleased() {
   if (diaryOpen && page === 1) {
     milkGame.mouseReleased();
@@ -568,12 +543,9 @@ function mouseReleased() {
 
 // KEYBOARD
 function keyPressed() {
-  // Close diary
   if (key === "c" || key === "C") {
     diaryOpen = false;
     page = 0;
     flipping = false;
   }
-
-  
 }
